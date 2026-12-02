@@ -29,8 +29,10 @@ Services:
 - Backend (the engine room): secure logins and accounts, scalable databases, integrations.
 - UI/UX design (clarity first): wireframes before pixels, shaped around customers, a distinct look.
 - Deploy and maintain: launched and configured, monitored, updated and secured, support one message away.
+- Custom POS systems for sales, inventory, order management, reporting and staff workflows.
+- Progressive Web Apps (PWAs): installable, responsive web apps, with offline-ready features when needed.
 - Also technical SEO, performance tuning, and design and video assets.
-They build business websites, e-commerce stores, web apps and dashboards, landing pages, and redesigns or fixes of existing sites.
+They build business websites, e-commerce stores, POS systems, PWAs, web apps and dashboards, landing pages, and redesigns or fixes of existing sites.
 
 Ways to work:
 - Project Build: a website or store with scope, timeline and price agreed before coding; design, development, launch and full handover.
