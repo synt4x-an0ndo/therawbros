@@ -2783,7 +2783,7 @@ if (qBody) {
       QUIZ[qStep].opts.forEach(function (o, i) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'q-opt';
-        var k = document.createElement('span'); k.className = 'q-key'; k.textContent = 'ABCD'[i];
+        var k = document.createElement('span'); k.className = 'q-key'; k.textContent = 'ABCDEF'[i];
         var t = document.createElement('span'); t.textContent = o[1];
         b.appendChild(k); b.appendChild(t);
         b.addEventListener('click', function () { qAns[qStep] = o[0]; qStep++; qRender(); });
