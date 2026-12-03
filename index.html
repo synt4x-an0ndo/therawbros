@@ -1874,10 +1874,14 @@ body.ask-open .ask-panel{opacity:1;visibility:visible;transform:none}
       </a>
     </div>
         <div class="cta-div mono"><span>or send a 1-minute project brief</span></div>
-    <form class="brief" id="briefForm">
+    <form class="brief" id="briefForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="cc5b087d-3375-4742-8473-489ca238218f">
+      <input type="hidden" name="subject" value="New project brief — The Raw Bros">
+      <input type="hidden" name="from_name" value="The Raw Bros website">
       <div class="brief-grid">
         <label class="fld"><span class="mono">Your name</span><input type="text" name="name" placeholder="e.g. Rahim Uddin" autocomplete="name"></label>
-        <label class="fld"><span class="mono">WhatsApp / Email</span><input type="text" name="contact" placeholder="01XXX-XXXXXX or you@mail.com"></label>
+        <label class="fld"><span class="mono">Email *</span><input type="email" name="email" placeholder="you@mail.com" autocomplete="email" required></label>
+        <label class="fld"><span class="mono">WhatsApp (optional)</span><input type="text" name="contact" placeholder="01XXX-XXXXXX" autocomplete="tel"></label>
         <label class="fld"><span class="mono">Project type</span>
           <select name="type">
             <option>Business website</option>
@@ -1899,13 +1903,13 @@ body.ask-open .ask-panel{opacity:1;visibility:visible;transform:none}
             <option>৳5,00,000+</option>
           </select>
         </label>
-        <label class="fld wide"><span class="mono">Project details *</span><textarea name="details" rows="4" required placeholder="What are we building? Key pages or features, any deadline..."></textarea></label>
+        <label class="fld wide"><span class="mono">Project details *</span><textarea name="message" rows="4" required placeholder="What are we building? Key pages or features, any deadline..."></textarea></label>
       </div>
       <div class="brief-actions">
         <button class="btn btn-primary" type="submit" data-via="wa"><svg><use href="#i-chat"/></svg>Send via WhatsApp</button>
-        <button class="btn btn-ghost" type="submit" data-via="mail"><svg><use href="#i-mail"/></svg>Send via Email</button>
+        <button class="btn btn-ghost" type="submit" data-via="mail"><svg><use href="#i-mail"/></svg>Send by Email</button>
       </div>
-      <p class="brief-note mono">Opens WhatsApp or Gmail with your brief pre-filled — nothing is stored</p>
+      <p class="brief-note mono">Email sends your brief securely via Web3Forms; WhatsApp opens with your brief pre-filled.</p>
     </form>
     <p class="note mono">Average reply time: under 24 hours</p>
   </section>
@@ -2162,32 +2166,24 @@ document.querySelectorAll('.faq-item').forEach(function (item) {
   });
 });
 
-/* ---------- project brief: compose via WhatsApp / Email ---------- */
+/* ---------- project brief: submit via Web3Forms / WhatsApp ---------- */
 var briefForm = document.getElementById('briefForm');
 if (briefForm) {
   briefForm.addEventListener('submit', function (e) {
+    var via = (e.submitter && e.submitter.dataset.via) || 'wa';
+    if (via === 'mail') return;
     e.preventDefault();
     var f = new FormData(briefForm);
     var lines = ['New project brief — The Raw Bros', ''];
     if (f.get('name')) lines.push('Name: ' + f.get('name'));
+    if (f.get('email')) lines.push('Email: ' + f.get('email'));
     if (f.get('contact')) lines.push('Contact: ' + f.get('contact'));
     lines.push('Project type: ' + f.get('type'));
     lines.push('Budget: ' + f.get('budget'));
     lines.push('');
-    lines.push(f.get('details') || '');
+    lines.push(f.get('message') || '');
     var msg = lines.join('\n');
-    var via = (e.submitter && e.submitter.dataset.via) || 'wa';
-    if (via === 'mail') {
-      var subj = encodeURIComponent('New project brief — The Raw Bros');
-      var body = encodeURIComponent(msg);
-      if (window.matchMedia('(min-width: 761px)').matches) {
-        window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + subj + '&body=' + body, '_blank', 'noopener');
-      } else {
-        window.location.href = 'mailto:' + EMAIL + '?subject=' + subj + '&body=' + body;
-      }
-    } else {
-      window.open('https://wa.me/fr1skyfox1?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    }
+    window.open('https://wa.me/fr1skyfox1?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   });
 }
 /* ---------- hero code-rain background ---------- */
@@ -2265,7 +2261,7 @@ if (bootEl) {
 /* ---------- pass 3: model buttons pre-fill the brief ---------- */
 document.querySelectorAll('[data-model]').forEach(function (b) {
   b.addEventListener('click', function () {
-    var d = document.querySelector('#briefForm textarea[name="details"]');
+    var d = document.querySelector('#briefForm textarea[name="message"]');
     if (d && !d.value) d.value = 'Interested in: ' + b.getAttribute('data-model') + '. ';
   });
 });
@@ -2819,7 +2815,7 @@ if (qBody) {
       go.addEventListener('click', function () {
         var sel = document.querySelector('#briefForm select[name="type"]');
         if (sel && TYPEMAP[build]) sel.value = TYPEMAP[build];
-        var det = document.querySelector('#briefForm textarea[name="details"]');
+        var det = document.querySelector('#briefForm textarea[name="message"]');
         var note = 'Quiz answers — Build: ' + qLabel(0, qAns[0]) + '. Timeline: ' + qLabel(1, qAns[1]) +
                    '. Priority: ' + qLabel(2, qAns[2]) + '. Recommended: ' + model + '. ';
         if (det && (!det.value || det.value.indexOf('Quiz answers') === 0)) det.value = note;
